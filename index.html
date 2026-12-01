@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alex Mercer — Creative Full-Stack Developer & UI/UX Designer crafting responsive, accessible, and high-performance web experiences." />
+  <title>Alex Mercer | Creative Developer & Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav-container container" aria-label="Primary Navigation">
+      <a href="#home" class="brand-logo" aria-label="Alex Mercer Home">
+        <span class="logo-mark" aria-hidden="true">AM</span>
+        <span class="logo-text">alex<span class="accent-dot">.</span>dev</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Let's Talk</a>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <ul class="mobile-nav-links">
+        <li><a href="#home" class="mobile-nav-link active" data-section="home">Home</a></li>
+        <li><a href="#about" class="mobile-nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="mobile-nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HOME / HERO SECTION ==================== -->
+    <section id="home" class="hero-section">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-content" data-reveal>
+          <div class="status-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Available for freelance &amp; full-time roles</span>
+          </div>
+
+          <h1 class="hero-title">
+            Building <span class="gradient-text">digital products</span> that feel effortless.
+          </h1>
+
+          <p class="hero-subtitle">
+            Hi, I'm <strong>Alex Mercer</strong> — a
+            <span class="typing-wrapper">
+              <span id="typedRole" class="typed-role">Full-Stack Developer</span><span class="typing-cursor" aria-hidden="true">|</span>
+            </span>
+            crafting fast, accessible, and visually memorable web experiences.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social Links">
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Dribbble">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.375 0 0 5.375 0 12s5.375 12 12 12 12-5.375 12-12S18.625 0 12 0zm7.938 5.531a10.22 10.22 0 0 1 2.312 6.375c-.344-.063-3.75-.75-7.188-.313-.063-.156-.125-.344-.188-.5-.219-.5-.469-1-.719-1.469 3.219-1.312 5.219-3.156 5.783-4.093zM12 1.75c2.594 0 4.969.969 6.781 2.563-.469.75-2.281 2.469-5.344 3.656-1.594-2.906-3.344-5.281-3.688-5.719A10.17 10.17 0 0 1 12 1.75zM7.813 2.656c.312.406 2.031 2.781 3.656 5.656-4.594 1.219-8.656 1.188-9.125 1.188a10.278 10.278 0 0 1 5.469-6.844zM1.75 12v-.313c.438 0 5.219.063 10.156-1.406.281.531.531 1.094.781 1.656-.125.031-.25.063-.375.094-5.156 1.656-7.938 6.188-8.219 6.656A10.194 10.194 0 0 1 1.75 12zm10.25 10.25a10.18 10.18 0 0 1-6.594-2.406c.219-.438 2.469-4.594 8.094-6.406.031 0 .031 0 .063-.031 1.438 3.719 2.031 6.844 2.188 7.75A10.197 10.197 0 0 1 12 22.25zm4.531-1.063c-.125-.719-.688-3.656-2.031-7.25 3.125-.5 5.875.313 6.219.438a10.255 10.255 0 0 1-4.188 6.812z" />
+              </svg>
+              <span>Dribbble</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase Card -->
+        <div class="hero-visual" data-reveal data-delay="150">
+          <div class="code-window glass-card tilt-card">
+            <div class="window-header">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="window-title">portfolio.config.js</span>
+            </div>
+            <pre class="code-body"><code><span class="tok-kw">const</span> <span class="tok-var">developer</span> <span class="tok-op">=</span> <span class="tok-brace">{</span>
+  <span class="tok-prop">name</span><span class="tok-op">:</span> <span class="tok-str">'Alex Mercer'</span>,
+  <span class="tok-prop">location</span><span class="tok-op">:</span> <span class="tok-str">'San Francisco, CA'</span>,
+  <span class="tok-prop">focus</span><span class="tok-op">:</span> [<span class="tok-str">'UI Engineering'</span>, <span class="tok-str">'Full-Stack'</span>],
+  <span class="tok-prop">craft</span><span class="tok-op">:</span> <span class="tok-brace">{</span>
+    <span class="tok-prop">performance</span><span class="tok-op">:</span> <span class="tok-num">99</span>,
+    <span class="tok-prop">accessibility</span><span class="tok-op">:</span> <span class="tok-str">'WCAG AA+'</span>,
+    <span class="tok-prop">motion</span><span class="tok-op">:</span> <span class="tok-str">'60fps smooth'</span>
+  <span class="tok-brace">}</span>
+<span class="tok-brace">}</span><span class="tok-op">;</span></code></pre>
+
+            <div class="floating-chip chip-1">
+              <span class="chip-icon" aria-hidden="true">⚡</span>
+              <div>
+                <strong>99 Lighthouse</strong>
+                <span>Performance Score</span>
+              </div>
+            </div>
+
+            <div class="floating-chip chip-2">
+              <span class="chip-icon" aria-hidden="true">✦</span>
+              <div>
+                <strong>5+ Years</strong>
+                <span>Product Craft</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span class="mouse-icon" aria-hidden="true">
+          <span class="mouse-wheel"></span>
+        </span>
+        <span class="scroll-text">Scroll</span>
+      </a>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">01 / About Me</span>
+          <h2 class="section-title">Turning complex ideas into <span class="gradient-text">clean interfaces</span></h2>
+          <p class="section-subtitle">Blending engineering rigor with thoughtful interaction design to ship products people enjoy using.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-portrait-wrap" data-reveal>
+            <div class="portrait-frame glass-card">
+              <!-- Bespoke stylized SVG illustration (zero external broken image dependencies) -->
+              <svg class="portrait-svg" viewBox="0 0 360 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized developer portrait illustration">
+                <defs>
+                  <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#6366f1" stop-opacity="0.28" />
+                    <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.2" />
+                    <stop offset="100%" stop-color="#ec4899" stop-opacity="0.25" />
+                  </linearGradient>
+                  <linearGradient id="shirtGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#4f46e5" />
+                    <stop offset="100%" stop-color="#0ea5e9" />
+                  </linearGradient>
+                  <linearGradient id="haloGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#818cf8" />
+                    <stop offset="100%" stop-color="#22d3ee" />
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="400" rx="24" fill="url(#bgGrad)" />
+                <circle cx="180" cy="170" r="110" fill="none" stroke="url(#haloGrad)" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.55" />
+                <circle cx="290" cy="80" r="26" fill="#22d3ee" opacity="0.2" />
+                <circle cx="72" cy="310" r="36" fill="#6366f1" opacity="0.2" />
+                <!-- Shoulders / Torso -->
+                <path d="M68 400 C74 308 118 272 180 272 C242 272 286 308 292 400 Z" fill="url(#shirtGrad)" />
+                <path d="M148 274 L180 308 L212 274" fill="none" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" />
+                <!-- Neck -->
+                <rect x="160" y="226" width="40" height="52" rx="18" fill="#e2b49a" />
+                <!-- Head -->
+                <ellipse cx="180" cy="166" rx="58" ry="70" fill="#f1c7b1" />
+                <!-- Hair -->
+                <path d="M120 158 C118 102 150 78 184 80 C222 82 246 108 240 158 C232 132 214 118 182 118 C152 118 132 132 120 158 Z" fill="#1e293b" />
+                <!-- Glasses -->
+                <rect x="136" y="152" width="38" height="26" rx="8" fill="#0f172a" fill-opacity="0.14" stroke="#1e293b" stroke-width="3.5" />
+                <rect x="186" y="152" width="38" height="26" rx="8" fill="#0f172a" fill-opacity="0.14" stroke="#1e293b" stroke-width="3.5" />
+                <line x1="174" y1="164" x2="186" y2="164" stroke="#1e293b" stroke-width="3.5" />
+                <!-- Eyes & Smile -->
+                <circle cx="155" cy="165" r="3.5" fill="#1e293b" />
+                <circle cx="205" cy="165" r="3.5" fill="#1e293b" />
+                <path d="M164 198 Q180 212 196 198" fill="none" stroke="#8b5a46" stroke-width="3.5" stroke-linecap="round" />
+                <!-- Laptop Silhouette -->
+                <rect x="108" y="328" width="144" height="72" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+                <circle cx="180" cy="364" r="8" fill="#38bdf8" opacity="0.85" />
+              </svg>
+              <div class="portrait-caption">
+                <span class="caption-tag">San Francisco, CA</span>
+                <span class="caption-role">Creative Technologist</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-details" data-reveal data-delay="120">
+            <p class="about-lead">
+              I bridge the gap between visual storytelling and scalable frontend/backend architecture. Over the past 5+ years, I've partnered with startups and product teams to ship design systems, real-time dashboards, and consumer web apps.
+            </p>
+            <p class="about-body">
+              My approach prioritizes crisp micro-interactions, semantic HTML, accessible keyboard-first UX, and clean modular code. When I'm not shipping features, I contribute to open-source UI libraries and experiment with WebGL shaders.
+            </p>
+
+            <!-- Animated Stats -->
+            <div class="stats-grid">
+              <div class="stat-card glass-card">
+                <span class="stat-value" data-count="5" data-suffix="+">0+</span>
+                <span class="stat-label">Years Experience</span>
+              </div>
+              <div class="stat-card glass-card">
+                <span class="stat-value" data-count="38" data-suffix="+">0+</span>
+                <span class="stat-label">Projects Shipped</span>
+              </div>
+              <div class="stat-card glass-card">
+                <span class="stat-value" data-count="24" data-suffix="">0</span>
+                <span class="stat-label">Happy Clients</span>
+              </div>
+            </div>
+
+            <!-- Interactive Experience / Education Tabs -->
+            <div class="timeline-box glass-card">
+              <div class="timeline-tabs" role="tablist" aria-label="Background">
+                <button class="tab-btn active" role="tab" aria-selected="true" data-tab="experience">Experience</button>
+                <button class="tab-btn" role="tab" aria-selected="false" data-tab="education">Education</button>
+              </div>
+
+              <div class="tab-panel active" id="tab-experience" role="tabpanel">
+                <div class="timeline-item">
+                  <div class="timeline-meta">
+                    <span class="timeline-period">2024 – Present</span>
+                    <span class="timeline-org">NovaCloud Labs</span>
+                  </div>
+                  <h3>Senior Frontend Engineer</h3>
+                  <p>Leading the design system and interactive analytics dashboard used by 120k+ monthly active developers.</p>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-meta">
+                    <span class="timeline-period">2021 – 2024</span>
+                    <span class="timeline-org">Pulse Studio</span>
+                  </div>
+                  <h3>Full-Stack Product Developer</h3>
+                  <p>Built responsive SaaS web apps, Node.js APIs, and motion-driven marketing experiences.</p>
+                </div>
+              </div>
+
+              <div class="tab-panel" id="tab-education" role="tabpanel" hidden>
+                <div class="timeline-item">
+                  <div class="timeline-meta">
+                    <span class="timeline-period">2017 – 2021</span>
+                    <span class="timeline-org">UC Berkeley</span>
+                  </div>
+                  <h3>B.S. in Computer Science &amp; Design</h3>
+                  <p>Focused on Human-Computer Interaction, distributed web systems, and visual computing.</p>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-meta">
+                    <span class="timeline-period">2023</span>
+                    <span class="timeline-org">W3C / Deque</span>
+                  </div>
+                  <h3>Web Accessibility Specialist</h3>
+                  <p>Certified in WCAG 2.2 AA/AAA accessible component architecture and assistive tech testing.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS SECTION ==================== -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">02 / Technical Stack</span>
+          <h2 class="section-title">Skills &amp; <span class="gradient-text">Capabilities</span></h2>
+          <p class="section-subtitle">Modern frameworks, dependable backend tooling, and design sensibilities working together.</p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Frontend Card -->
+          <article class="skill-category glass-card" data-reveal>
+            <div class="skill-cat-header">
+              <div class="cat-icon icon-indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Frontend Engineering</h3>
+                <p>Pixel-accurate UI &amp; motion</p>
+              </div>
+            </div>
+
+            <div class="skill-bars">
+              <div class="skill-bar-item">
+                <div class="skill-bar-top">
+                  <span>HTML5 / Semantic CSS3</span>
+                  <span class="skill-pct">96%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-width="96"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-top">
+                  <span>JavaScript (ES2024) / TypeScript</span>
+                  <span class="skill-pct">94%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-width="94"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-top">
+                  <span>React / Next.js</span>
+                  <span class="skill-pct">92%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-width="92"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-top">
+                  <span>CSS Animations / GSAP</span>
+                  <span class="skill-pct">89%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-width="89"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Backend Card -->
+          <article class="skill-category glass-card" data-reveal data-delay="100">
+            <div class="skill-cat-header">
+              <div class="cat-icon icon-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                  <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                  <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                </svg>
+              </div>
+              <div>
+                <h3>Backend &amp; Cloud</h3>
+                <p>Scalable APIs &amp; persistence</p>
+              </div>
+            </div>
+
+            <div class="skill-bars">
+              <div class="skill-bar-item">
+                <div class="skill-bar-top">
+                  <span>Node.js / Express</span>
+                  <span class="skill-pct">88%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-width="88"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-top">
+                  <span>Python / FastAPI</span>
+                  <span class="skill-pct">84%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-width="84"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-top">
+                  <span>PostgreSQL / Redis</span>
+                  <span class="skill-pct">82%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-width="82"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-top">
+                  <span>Docker / CI-CD Pipelines</span>
+                  <span class="skill-pct">80%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-width="80"></div></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Design & Craft Card -->
+          <article class="skill-category glass-card" data-reveal data-delay="200">
+            <div class="skill-cat-header">
+              <div class="cat-icon icon-pink" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Design &amp; Workflow</h3>
+                <p>Systems, UX &amp; polish</p>
+              </div>
+            </div>
+
+            <div class="skill-bars">
+              <div class="skill-bar-item">
+                <div class="skill-bar-top">
+                  <span>Figma / Design Systems</span>
+                  <span class="skill-pct">91%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-width="91"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-top">
+                  <span>Responsive &amp; Mobile-First UX</span>
+                  <span class="skill-pct">95%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-width="95"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-top">
+                  <span>Web Accessibility (a11y)</span>
+                  <span class="skill-pct">90%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-width="90"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-top">
+                  <span>Git / Testing (Playwright, Vitest)</span>
+                  <span class="skill-pct">87%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" data-width="87"></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Toolbelt Pills -->
+        <div class="toolbelt" data-reveal>
+          <span class="tool-pill">TypeScript</span>
+          <span class="tool-pill">React 19</span>
+          <span class="tool-pill">Next.js</span>
+          <span class="tool-pill">Tailwind CSS</span>
+          <span class="tool-pill">Node.js</span>
+          <span class="tool-pill">GraphQL</span>
+          <span class="tool-pill">PostgreSQL</span>
+          <span class="tool-pill">Figma</span>
+          <span class="tool-pill">Vite</span>
+          <span class="tool-pill">Three.js</span>
+          <span class="tool-pill">Playwright</span>
+          <span class="tool-pill">Docker</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">03 / Selected Work</span>
+          <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">A curated mix of web applications, design systems, and developer tools.</p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="project-filters" role="group" aria-label="Filter projects by category" data-reveal>
+          <button class="filter-btn active" type="button" data-filter="all">All Work</button>
+          <button class="filter-btn" type="button" data-filter="webapp">Web Apps</button>
+          <button class="filter-btn" type="button" data-filter="design">UI / Design</button>
+          <button class="filter-btn" type="button" data-filter="opensource">Open Source</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1 -->
+          <article class="project-card glass-card tilt-card" data-category="webapp" data-reveal>
+            <div class="project-preview preview-1">
+              <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="24" y="24" width="352" height="172" rx="14" fill="#0f172a" fill-opacity="0.78" stroke="#38bdf8" stroke-opacity="0.35" />
+                <rect x="44" y="46" width="90" height="14" rx="7" fill="#38bdf8" opacity="0.85" />
+                <rect x="44" y="76" width="140" height="96" rx="10" fill="#1e293b" />
+                <path d="M58 148 L88 122 L114 134 L146 98 L170 112" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="200" y="76" width="156" height="42" rx="10" fill="#1e293b" />
+                <rect x="214" y="92" width="84" height="10" rx="5" fill="#818cf8" />
+                <rect x="200" y="130" width="156" height="42" rx="10" fill="#1e293b" />
+                <rect x="214" y="146" width="110" height="10" rx="5" fill="#ec4899" />
+              </svg>
+              <span class="project-badge">Web App</span>
+            </div>
+            <div class="project-body">
+              <h3>PulseMetrics Analytics</h3>
+              <p>Real-time telemetry dashboard with sub-second streaming charts, anomaly alerts, and keyboard-navigable filters.</p>
+              <div class="project-tags">
+                <span>React</span>
+                <span>TypeScript</span>
+                <span>WebSockets</span>
+              </div>
+              <div class="project-links">
+                <button type="button" class="btn-link open-modal-btn" data-project="pulsemetrics">
+                  Case Study
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-link secondary">Source Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card glass-card tilt-card" data-category="design" data-reveal data-delay="100">
+            <div class="project-preview preview-2">
+              <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="36" y="28" width="150" height="164" rx="16" fill="#0f172a" fill-opacity="0.82" stroke="#f472b6" stroke-opacity="0.4" />
+                <circle cx="111" cy="84" r="28" fill="#ec4899" opacity="0.8" />
+                <rect x="64" y="128" width="94" height="12" rx="6" fill="#e2e8f0" opacity="0.8" />
+                <rect x="78" y="150" width="66" height="10" rx="5" fill="#94a3b8" opacity="0.6" />
+                <rect x="206" y="28" width="158" height="76" rx="14" fill="#0f172a" fill-opacity="0.82" stroke="#a855f7" stroke-opacity="0.4" />
+                <rect x="224" y="48" width="76" height="12" rx="6" fill="#c084fc" />
+                <rect x="224" y="70" width="118" height="10" rx="5" fill="#64748b" />
+                <rect x="206" y="116" width="158" height="76" rx="14" fill="#0f172a" fill-opacity="0.82" stroke="#38bdf8" stroke-opacity="0.4" />
+                <circle cx="238" cy="154" r="16" fill="#22d3ee" opacity="0.8" />
+                <rect x="266" y="144" width="80" height="10" rx="5" fill="#e2e8f0" opacity="0.8" />
+                <rect x="266" y="162" width="54" height="8" rx="4" fill="#64748b" />
+              </svg>
+              <span class="project-badge">UI / Design</span>
+            </div>
+            <div class="project-body">
+              <h3>Aurora Design System</h3>
+              <p>Accessible multi-brand component library featuring 45+ tokens, dark/light themes, and interactive Figma parity.</p>
+              <div class="project-tags">
+                <span>CSS Variables</span>
+                <span>Figma</span>
+                <span>WCAG AA</span>
+              </div>
+              <div class="project-links">
+                <button type="button" class="btn-link open-modal-btn" data-project="aurora">
+                  Case Study
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-link secondary">Source Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card glass-card tilt-card" data-category="webapp" data-reveal data-delay="200">
+            <div class="project-preview preview-3">
+              <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="28" y="26" width="344" height="168" rx="14" fill="#0f172a" fill-opacity="0.8" stroke="#6366f1" stroke-opacity="0.45" />
+                <rect x="48" y="46" width="120" height="16" rx="8" fill="#818cf8" />
+                <rect x="48" y="80" width="92" height="92" rx="12" fill="#1e293b" />
+                <rect x="154" y="80" width="92" height="92" rx="12" fill="#1e293b" />
+                <rect x="260" y="80" width="92" height="92" rx="12" fill="#1e293b" />
+                <circle cx="94" cy="116" r="18" fill="#6366f1" opacity="0.85" />
+                <circle cx="200" cy="116" r="18" fill="#06b6d4" opacity="0.85" />
+                <circle cx="306" cy="116" r="18" fill="#10b981" opacity="0.85" />
+                <rect x="66" y="148" width="56" height="8" rx="4" fill="#cbd5e1" opacity="0.7" />
+                <rect x="172" y="148" width="56" height="8" rx="4" fill="#cbd5e1" opacity="0.7" />
+                <rect x="278" y="148" width="56" height="8" rx="4" fill="#cbd5e1" opacity="0.7" />
+              </svg>
+              <span class="project-badge">Web App</span>
+            </div>
+            <div class="project-body">
+              <h3>FlowBoard Workspace</h3>
+              <p>Collaborative Kanban &amp; sprint planner with optimistic sync, drag-and-drop lanes, and offline IndexedDB caching.</p>
+              <div class="project-tags">
+                <span>Next.js</span>
+                <span>Node.js</span>
+                <span>PostgreSQL</span>
+              </div>
+              <div class="project-links">
+                <button type="button" class="btn-link open-modal-btn" data-project="flowboard">
+                  Case Study
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-link secondary">Source Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card glass-card tilt-card" data-category="opensource" data-reveal>
+            <div class="project-preview preview-4">
+              <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="34" y="28" width="332" height="164" rx="14" fill="#0f172a" fill-opacity="0.85" stroke="#10b981" stroke-opacity="0.45" />
+                <circle cx="62" cy="52" r="6" fill="#ef4444" />
+                <circle cx="82" cy="52" r="6" fill="#f59e0b" />
+                <circle cx="102" cy="52" r="6" fill="#10b981" />
+                <rect x="58" y="80" width="160" height="10" rx="5" fill="#34d399" />
+                <rect x="58" y="104" width="240" height="10" rx="5" fill="#64748b" />
+                <rect x="58" y="128" width="200" height="10" rx="5" fill="#38bdf8" />
+                <rect x="58" y="152" width="140" height="10" rx="5" fill="#818cf8" />
+              </svg>
+              <span class="project-badge">Open Source</span>
+            </div>
+            <div class="project-body">
+              <h3>MotionKit Primitives</h3>
+              <p>Zero-dependency 3KB JavaScript animation toolkit for spring physics, scroll reveals, and reduced-motion safety.</p>
+              <div class="project-tags">
+                <span>Vanilla JS</span>
+                <span>WAAPI</span>
+                <span>2.4k Stars</span>
+              </div>
+              <div class="project-links">
+                <button type="button" class="btn-link open-modal-btn" data-project="motionkit">
+                  Case Study
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn-link secondary">Source Code</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">04 / Get In Touch</span>
+          <h2 class="section-title">Let's build something <span class="gradient-text">remarkable</span></h2>
+          <p class="section-subtitle">Have a product idea, freelance inquiry, or role in mind? Drop a note and I'll reply within 24 hours.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info" data-reveal>
+            <div class="info-card glass-card">
+              <div class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="info-text">
+                <span class="info-label">Email</span>
+                <div class="copy-row">
+                  <a href="mailto:alex@alexmercer.dev" class="info-value">alex@alexmercer.dev</a>
+                  <button type="button" class="copy-btn" id="copyEmailBtn" aria-label="Copy email address" title="Copy email">
+                    Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-card glass-card">
+              <div class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div class="info-text">
+                <span class="info-label">Location</span>
+                <span class="info-value">San Francisco, CA · Remote Friendly</span>
+              </div>
+            </div>
+
+            <div class="info-card glass-card">
+              <div class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="info-text">
+                <span class="info-label">Availability</span>
+                <span class="info-value">Open for Q1 2027 collaborations</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form glass-card" id="contactForm" novalidate data-reveal data-delay="120">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Jane Doe" required autocomplete="name" />
+                <span class="error-msg" id="nameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="jane@company.com" required autocomplete="email" />
+                <span class="error-msg" id="emailError"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Product design & web app build" required />
+              <span class="error-msg" id="subjectError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your timeline, goals, and what you're building..." required></textarea>
+              <span class="error-msg" id="messageError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+              <span class="btn-label">Send Message</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <a href="#home" class="brand-logo">
+          <span class="logo-mark" aria-hidden="true">AM</span>
+          <span class="logo-text">alex<span class="accent-dot">.</span>dev</span>
+        </a>
+        <p>&copy; <span id="currentYear">2026</span> Alex Mercer. Crafted with semantic HTML, CSS &amp; Vanilla JS.</p>
+      </div>
+      <div class="footer-right">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="#home" class="back-to-top" aria-label="Back to top" title="Back to top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog glass-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="modal-category" id="modalCategory">Web App</span>
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <p class="modal-summary" id="modalSummary"></p>
+      <div class="modal-highlights">
+        <h4>Key Highlights</h4>
+        <ul id="modalList"></ul>
+      </div>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-actions">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Repository</a>
+        <button type="button" class="btn btn-outline" id="modalDismiss">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
